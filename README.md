@@ -186,6 +186,29 @@ For AI-assisted debugging:
 
 Healing tools are intentionally POM-only. Applying locator changes may require approval according to risk, and validation should compare the rerun before and after.
 
+### AI terminology
+
+#### Capabilities and connections
+
+- **Skills:** reusable instruction files or modular capabilities that teach an AI how to perform a specific, repeatable task on demand.
+- **Tool use (function calling):** the ability of an AI model to interact with external software, such as searching the web, querying a database, or sending an email, instead of only generating text.
+- **MCP (Model Context Protocol):** an open standard that acts like a USB-C port for AI, allowing models to connect to external applications and data sources, such as Google Drive, Notion, or Jira, without custom code for each integration.
+- **RAG (Retrieval-Augmented Generation):** a technique that retrieves relevant facts from private documents or a database before answering, keeping responses grounded in real data.
+
+#### Safety and control
+
+- **Guardrails:** programmable rules and filters around AI inputs, outputs, and tool actions that block harmful content, prevent data leaks, and keep the system on topic.
+- **Prompt injection:** a security attack where a user disguises malicious instructions inside normal text to trick the AI into ignoring its rules or leaking sensitive data.
+- **Hallucination:** when an AI confidently invents false facts, fake citations, or made-up events because it predicts plausible-sounding words rather than checking truth.
+- **Evals (evaluations):** automated tests and scorecards used to measure whether an AI system is accurate, safe, and reliable before and after updates.
+
+#### Autonomy and workflows
+
+- **AI agent:** a system that combines an AI model with memory and tools so it can plan, make decisions, and take multiple steps toward a goal.
+- **Orchestration:** the traffic-controller layer that coordinates multiple prompts, tools, or sub-agents so they run in the correct order.
+- **Context engineering:** the practice of dynamically supplying the AI with the exact background information, rules, and examples needed at the right moment.
+- **Loops:** instructions that require an AI to review its own output against a checklist, catch mistakes, and revise the work before showing it to the user.
+
 ### Playwright agents
 
 The repository provides three modern custom agents in `.github/agents/`:
