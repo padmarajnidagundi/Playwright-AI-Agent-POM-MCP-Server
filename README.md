@@ -7,6 +7,162 @@ A practical Playwright, Page Object Model (POM), and AI-agent testing framework 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178c6)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+## QA adoption guide
+
+Use this guide to adopt the framework for an application or team. The repository is
+ready for QA automation once the setup steps below are complete; no additional test
+runner or reporting package is required.
+
+### 1. Choose the target and environments
+
+Start with a non-production environment. Set `E2E_BASE_URL` to the application URL
+that Playwright should test:
+
+```bash
+export E2E_BASE_URL="https://qa.example.com"
+npm run test:smoke
+```
+
+On Windows PowerShell:
+
+```powershell
+$env:E2E_BASE_URL="https://qa.example.com"
+npm run test:smoke
+```
+
+Store tokens and other secrets in CI secrets or environment variables. Do not place
+credentials in specs, Page Objects, or `tests/data/`.
+
+### 2. Install and run a baseline
+
+Prerequisite: Node.js 20+.
+
+```bash
+npm ci
+npx playwright install --with-deps
+npm run test:smoke
+npm run test:chromium
+npm run test:report
+```
+
+The first smoke run confirms that dependencies, browsers, network access, and the
+target environment work together. Use headed mode during local investigation:
+
+```bash
+npm run test:headed
+```
+
+For a single journey:
+
+```bash
+npx playwright test tests/indiaRealtime.spec.ts --project=chromium --headed
+npx playwright test tests/security-tests/ --project=chromium
+```
+
+### 3. Map the application into the framework
+
+Add centralized application data under `tests/data/`:
+
+- Environment URLs and route paths
+- Shared test users and test account identifiers
+- Stable application constants and thresholds
+- API endpoints used by integration and contract tests
+
+Create a Page Object under `tests/pages/` for each high-value user-facing page or
+component. Put selectors and UI actions in the Page Object, while specs should
+describe the scenario and assert the expected business behavior.
+
+Recommended workflow for the first new journey:
+
+1. Identify the critical path and expected result.
+2. Add URL or test data to `tests/data/`.
+3. Add a small Page Object with stable role/label/`data-testid` locators.
+4. Add or update a spec under the matching category in `tests/`.
+5. Run only that spec while it is being developed.
+6. Run the relevant category and `npm run typecheck`.
+7. Open a pull request and let CI run the blocking suites.
+
+Example spec and POM structure:
+
+```typescript
+// tests/pages/LoginPage.ts
+import { Page, expect } from '@playwright/test';
+import { BasePage } from './BasePage';
+
+export class LoginPage extends BasePage {
+  readonly url = '/login';
+
+  constructor(page: Page) {
+    super(page);
+  }
+
+  async open() {
+    await this.goto(this.url);
+  }
+
+  async expectReady() {
+    await expect(this.page.getByRole('heading', { name: 'Login' })).toBeVisible();
+  }
+}
+```
+
+```typescript
+// tests/e2e/login.spec.ts
+import { test } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+
+test('login page is available', async ({ page }) => {
+  const login = new LoginPage(page);
+  await login.open();
+  await login.expectReady();
+});
+```
+
+Place specs in the category that matches their purpose:
+
+| QA need | Directory |
+|---|---|
+| Browser critical journeys | `tests/e2e/` or `tests/indiaRealtime.spec.ts` |
+| Accessibility | `tests/accessibility/` |
+| API contracts | `tests/contract-tests/` |
+| Authentication and injection | `tests/security-tests/` |
+| Mobile behavior | `tests/mobile.spec.ts` |
+| Integration workflows | `tests/integration-tests/` |
+| Network failures and resilience | `tests/network-resilience/` or `tests/resilience/` |
+| Validation and invalid routes | `tests/validation-tests/` |
+
+### 4. Establish CI as the quality gate
+
+On pushes and pull requests targeting `main` or `develop`, CI performs formatting,
+unit, integration, and smoke checks. The CI workflow also audits dependencies and
+scans changed commits for secrets. Treat these blocking checks as merge criteria:
+
+```bash
+npm run format:check
+npm run typecheck
+npm run test:unit
+npm run test:integration
+npm run test:smoke
+```
+
+CI uploads Playwright HTML reports, JSON/JUnit results, screenshots, traces, and
+videos when available. Add `E2E_BASE_URL`, `E2E_API_TOKEN`, and any other required
+test configuration to the CI environment or repository secrets.
+
+### 5. Triage failures consistently
+
+For a failing run:
+
+1. Run the smallest failing spec locally with `--headed` or `--debug`.
+2. Inspect `test-results/ai-report.json` for the normalized status and root-cause hints.
+3. Open `test-results/error-context.md`, the Playwright trace, or HTML report.
+4. Fix the root behavior or selector in the relevant Page Object.
+5. Rerun the failing spec, then the category, before submitting the change.
+
+Do not put fixed sleeps in tests. Prefer Playwright locators and assertions, response
+waiting, and Page Object wait helpers. If a locator change is proposed by an AI tool,
+review the POM diff and rerun the affected tests before applying it.
+
 ## Quick start
 
 Requirements: Node.js 20+.
