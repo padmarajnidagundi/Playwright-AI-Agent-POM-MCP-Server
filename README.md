@@ -7,6 +7,43 @@ A practical Playwright, Page Object Model (POM), and AI-agent testing framework 
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178c6)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
+## Developers and QA
+
+Choose the workflow that matches the task:
+
+| Role | Start here | Primary checks |
+|---|---|---|
+| Developer adding a journey | Add centralized data and a Page Object, then add a spec in the matching `tests/` category. | `npm run typecheck`, a focused Playwright spec, and `npm run format:check` |
+| QA engineer validating a release | Configure `E2E_BASE_URL`, run smoke or project coverage, and inspect reports and traces. | `npm run test:smoke`, `npm run test:chromium`, and `npm run test:report` |
+| AI-assisted maintainer | Start the MCP server, run or analyze the smallest relevant suite, then review any locator proposal. | `npm run mcp:server`, `test-results/ai-report.json`, and traces |
+
+The main conventions are:
+
+- Keep application URLs and test constants in `tests/data/`.
+- Keep locators and browser actions in `tests/pages/*Page.ts`.
+- Keep scenario orchestration and business assertions in `tests/**/*.spec.ts`.
+- Prefer stable role, label, and `data-testid` locators.
+- Prefer Playwright assertions and wait helpers over fixed sleeps.
+- Use environment variables or CI secrets for credentials; never commit secrets.
+
+For a first local run:
+
+```bash
+npm ci
+npx playwright install --with-deps
+export E2E_BASE_URL="https://qa.example.com"
+npm run test:smoke
+```
+
+On Windows PowerShell:
+
+```powershell
+npm ci
+npx playwright install --with-deps
+$env:E2E_BASE_URL="https://qa.example.com"
+npm run test:smoke
+```
+
 ## QA adoption guide
 
 Use this guide to adopt the framework for an application or team. The repository is
@@ -331,6 +368,22 @@ Start it locally:
 ```bash
 npm run mcp:server
 ```
+
+The server exposes these MCP tools:
+
+| Tool | Use |
+|---|---|
+| `run_tests` | Run Playwright tests with an optional filter, browser project, or shards. |
+| `get_test_results` | Read the normalized `test-results/ai-report.json` result. |
+| `list_test_files` | Discover available specs under `tests/`. |
+| `analyze_failures` | Group failures by category and probable root cause. |
+| `get_trace_summary` | Summarize trace artifacts for all failures or a test title. |
+| `generate_test_preview` | Preview a POM-aligned test before generating or editing files. |
+| `propose_locator_repair` | Create a guarded locator repair proposal. |
+| `apply_locator_repair` | Apply an approved repair only through the POM guardrails. |
+| `validate_healing_rerun` | Re-run impacted specs and compare the healing result. |
+| `get_dashboard_metrics` | Build dashboard metrics from archived reports. |
+| `select_tests_for_changes` | Select the tests impacted by changed file paths. |
 
 For AI-assisted debugging:
 
