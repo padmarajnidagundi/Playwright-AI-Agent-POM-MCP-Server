@@ -426,6 +426,42 @@ The repository provides three modern custom agents in `.github/agents/`:
 - **playwright-generator**: converts a plan into POM-aligned Playwright specs.
 - **playwright-healer**: reproduces failures and repairs the smallest root cause.
 
+### Skills
+
+Reusable AI skills are stored as `SKILL.md` instruction files under `.github/skills/`:
+
+| Skill | When to use it |
+|---|---|
+| `code-review` | Review Playwright test code for POM compliance, security, reliability, and coverage. |
+| `playwright-test-debugging` | Debug failing Playwright tests and collect the relevant artifacts and reproduction steps. |
+| `playwright-cli` | Use the Playwright CLI for browser navigation, interaction, screenshots, network mocks, storage, and traces. |
+
+QA engineers can add a new repository skill without adding an npm package or changing Playwright configuration:
+
+1. Create `.github/skills/<skill-name>/`.
+2. Add a `SKILL.md` file with YAML frontmatter containing a unique `name` and a clear `description`.
+3. Describe the task, repository-specific paths, required commands, guardrails, and expected output.
+4. Keep selectors and browser actions in `tests/pages/*Page.ts`; keep new test data in `tests/data/`.
+5. Add referenced examples or supporting files only when they are needed by the skill.
+6. Open the skill or prompt in GitHub Copilot and verify that it follows the repository conventions.
+7. Commit the skill and mention it in the pull request description.
+
+Example:
+
+```markdown
+---
+name: qa-regression-check
+description: Plans and runs QA regression coverage for a release by risk and changed test surfaces.
+---
+
+# QA Regression Check
+
+- Read the changed paths and select the smallest matching tests under `tests/`.
+- Keep environment configuration in environment variables or `tests/data/`.
+- Reproduce failures locally before changing Page Objects or test data.
+- Report the commands run and the Playwright artifacts inspected.
+```
+
 Agent example: select **playwright-generator** and enter:
 
 ```text

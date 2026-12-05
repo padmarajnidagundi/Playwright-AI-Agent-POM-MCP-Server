@@ -27,9 +27,8 @@ When debugging failing Playwright tests in this repository, follow this systemat
 - Use `waitForSelector`, `waitForLoadState`, or `expect(locator).toBeVisible()`
 
 **Visual Regression Failures:**
-- Run `node tools/compare.js` to regenerate visual diffs
-- Check if baseline images in `demo/baseline.png` need updating
-- Verify threshold settings in the comparison (default 0.03)
+- Confirm visual tooling and baseline artifacts exist before treating a screenshot diff as reproducible
+- If visual approval and baseline tooling are not available, report the missing tooling rather than updating unknown baselines
 
 
 **Network/API Issues:**
@@ -127,10 +126,9 @@ npx playwright test tests/<fixed-test>.spec.ts
 ## 7. Update Baselines (if needed)
 
 For visual regression tests:
-1. Start the demo server: `node tools/dev-server.js`
-2. Capture new baseline: use browser or screenshot tool
-3. Compare: `node tools/compare.js demo/baseline.png artifacts/current.png artifacts/diff.png --threshold=0.03`
-4. If approved, commit the new baseline image with explanation
+1. Only follow baseline workflows implemented by the repository
+2. Capture the candidate image and compare it with the approved baseline
+3. Obtain visual approval before changing baseline artifacts
 
 ## Common Debugging Commands
 
