@@ -3,7 +3,7 @@
 A practical Playwright, Page Object Model (POM), and AI-agent testing framework for web, API, accessibility, security, resilience, and mobile checks.
 
 [![CI](https://github.com/padmarajnidagundi/Playwright-AI-Agent-POM-MCP-Server/actions/workflows/ci.yml/badge.svg)](https://github.com/padmarajnidagundi/Playwright-AI-Agent-POM-MCP-Server/actions)
-[![Playwright](https://img.shields.io/badge/Playwright-1.65.1-45ba4b)](https://playwright.dev)
+[![Playwright](https://img.shields.io/badge/Playwright-1.66.0-45ba4b)](https://playwright.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178c6)](https://www.typescriptlang.org)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
