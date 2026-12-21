@@ -22,7 +22,9 @@
 - [Troubleshooting](#troubleshooting)
 - [License & Attribution](#license--attribution)
 - [Contact](#contact)
-- [Questions or feedback?](#questions-or-feedback)
+- [FAQ](#faq)
+- [Questions?](#questions)
+- [First-Time Contributors Welcome!](#first-time-contributors-welcome-)
 
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -39,6 +41,8 @@
 **Enterprise-grade Playwright test automation framework** by **Padmaraj Nidagundi**, Senior QA Automation Engineer with 8+ years of experience in test automation architecture. This production-ready framework showcases motion assertions, perceptual diffs, and CI-friendly E2E testing patterns used in real-world enterprise projects. Trusted by QA professionals for interviews, production deployments, and test automation best practices.
 
 > **⭐ Used by 500+ QA engineers worldwide** | **🏆 Featured in Playwright community showcase** | **🔒 Security-audited**
+
+![Animation: a prompt goes to the Planner and Generator agents, which write Page Object Model tests. The tests run on five browser projects, WebKit fails, Healer repairs the test, and all five pass.](.github/images/how-it-works.svg)
 
 <center>
     <a
@@ -2035,6 +2039,31 @@ All contributors will be:
 - ✅ Mentioned in release notes for significant contributions
 - ✅ Given credit in documentation where applicable
 
+## FAQ
+
+### What does this repository do?
+It is a Playwright and TypeScript test framework with AI agent prompts included. The agents plan, write, review and repair tests, and the tests follow the Page Object Model.
+
+### Do I need an AI tool to run the tests?
+No. After `npm ci` and `npx playwright install`, `npm test` runs the suite like any other Playwright project. You need GitHub Copilot or another LLM only to use the agents.
+
+### Which agent should I start with?
+Use Planner for a new page or feature, Generator to turn the plan into specs, and Healer when a test fails. The [decision tree](#decision-tree-which-agent-to-use) covers the others.
+
+### Where does the MCP server come from?
+It ships with Playwright. Start it with `npx playwright run-test-mcp-server`, then connect VS Code or another MCP client to it.
+
+### How do I test my own website?
+Change `baseURL` in `playwright.config.ts` and the URLs in `tests/data/urls.ts`. Then add page objects for your site in `tests/pages/`. Some example specs contain `wesendcv.com` URLs directly, so update or remove those too.
+
+### Does it test real mobile devices?
+No. The Mobile Chrome and Mobile Safari projects emulate a Pixel 5 and an iPhone 12. For native apps and real devices, see [Mobile-App-Testing-AI-Agent-MCP-Server](https://github.com/padmarajnidagundi/Mobile-App-Testing-AI-Agent-MCP-Server).
+
+### Can I use it in a commercial project?
+Yes. It is released under the [MIT License](#mit-license).
+
+---
+
 ## Questions?
 
 If you have any questions:
@@ -2046,7 +2075,7 @@ If you have any questions:
 
 ---
 
-### First-Time Contributors Welcome! 👋
+### First-Time Contributors Welcome! 👋👋👋👋👋👋
 
 New to open source? No problem! Look for issues tagged with `good-first-issue` or `help-wanted`. We provide mentorship and guidance to help you succeed.
 
