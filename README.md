@@ -2,6 +2,31 @@
 
 A practical Playwright, Page Object Model (POM), and AI-agent testing framework for web, API, accessibility, security, resilience, and mobile checks.
 
+## Table of Contents
+- [What This Repo Demonstrates](#what-this-repo-demonstrates)
+- [Repository Layout](#repository-layout)
+- [Key Files Reference](#key-files-reference)
+- [Installation](#installation)
+- [Docker](#docker)
+- [Running Tests](#running-tests)
+- [Mobile Testing](#mobile-testing)
+- [Dev Server](#dev-server)
+- [Perceptual Diff / Baselines Workflow](#perceptual-diff--baselines-workflow)
+- [CI/CD Notes](#cicd-notes)
+- [Test Coverage](#test-coverage)
+- [Types of Tests](#types-of-tests)
+- [Architecture: Page Object Model (POM)](#architecture-page-object-model-pom)
+- [AI Agents — Chatmodes & Skills](#ai-agents--chatmodes--skills)
+- [Best Practices & Tips](#best-practices--tips)
+- [How to Extend](#how-to-extend)
+- [Common Commands](#common-commands)
+- [Troubleshooting](#troubleshooting)
+- [License & Attribution](#license--attribution)
+- [Contact](#contact)
+- [FAQ](#faq)
+- [Questions?](#questions)
+- [First-Time Contributors Welcome!](#first-time-contributors-welcome-)
+
 [![CI](https://github.com/padmarajnidagundi/Playwright-AI-Agent-POM-MCP-Server/actions/workflows/ci.yml/badge.svg)](https://github.com/padmarajnidagundi/Playwright-AI-Agent-POM-MCP-Server/actions)
 [![Playwright](https://img.shields.io/badge/Playwright-1.66.0-45ba4b)](https://playwright.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5+-3178c6)](https://www.typescriptlang.org)
@@ -16,6 +41,8 @@ Choose the workflow that matches the task:
 | Developer adding a journey | Add centralized data and a Page Object, then add a spec in the matching `tests/` category. | `npm run typecheck`, a focused Playwright spec, and `npm run format:check` |
 | QA engineer validating a release | Configure `E2E_BASE_URL`, run smoke or project coverage, and inspect reports and traces. | `npm run test:smoke`, `npm run test:chromium`, and `npm run test:report` |
 | AI-assisted maintainer | Start the MCP server, run or analyze the smallest relevant suite, then review any locator proposal. | `npm run mcp:server`, `test-results/ai-report.json`, and traces |
+
+![Animation: a prompt goes to the Planner and Generator agents, which write Page Object Model tests. The tests run on five browser projects, WebKit fails, Healer repairs the test, and all five pass.](.github/images/how-it-works.svg)
 
 The main conventions are:
 
@@ -552,6 +579,48 @@ npx playwright test tests/indiaRealtime.spec.ts --project=chromium --headed --de
 npx playwright show-trace test-results/<test-name>/trace.zip
 npx playwright show-report
 ```
+
+## FAQ
+
+### What does this repository do?
+It is a Playwright and TypeScript test framework with AI agent prompts included. The agents plan, write, review and repair tests, and the tests follow the Page Object Model.
+
+### Do I need an AI tool to run the tests?
+No. After `npm ci` and `npx playwright install`, `npm test` runs the suite like any other Playwright project. You need GitHub Copilot or another LLM only to use the agents.
+
+### Which agent should I start with?
+Use Planner for a new page or feature, Generator to turn the plan into specs, and Healer when a test fails. The [decision tree](#decision-tree-which-agent-to-use) covers the others.
+
+### Where does the MCP server come from?
+It ships with Playwright. Start it with `npx playwright run-test-mcp-server`, then connect VS Code or another MCP client to it.
+
+### How do I test my own website?
+Change `baseURL` in `playwright.config.ts` and the URLs in `tests/data/urls.ts`. Then add page objects for your site in `tests/pages/`. Some example specs contain `wesendcv.com` URLs directly, so update or remove those too.
+
+### Does it test real mobile devices?
+No. The Mobile Chrome and Mobile Safari projects emulate a Pixel 5 and an iPhone 12. For native apps and real devices, see [Mobile-App-Testing-AI-Agent-MCP-Server](https://github.com/padmarajnidagundi/Mobile-App-Testing-AI-Agent-MCP-Server).
+
+### Can I use it in a commercial project?
+Yes. It is released under the [MIT License](#mit-license).
+
+---
+
+## Questions?
+
+If you have any questions:
+- 💬 Open a [GitHub Discussion](https://github.com/padmarajnidagundi/Playwright-AI-Agent-POM-MCP-Server/discussions)
+- 🐛 Report bugs via [GitHub Issues](https://github.com/padmarajnidagundi/Playwright-AI-Agent-POM-MCP-Server/issues)
+- 📧 Email: padmaraj dot nidagundi at gmail.com
+
+**Response time:** Typically 24-48 hours
+
+---
+
+### First-Time Contributors Welcome! 👋👋👋👋👋👋
+
+New to open source? No problem! Look for issues tagged with `good-first-issue` or `help-wanted`. We provide mentorship and guidance to help you succeed.
+
+**Thank you for making test automation better for everyone!** 🚀
 
 ## License
 
