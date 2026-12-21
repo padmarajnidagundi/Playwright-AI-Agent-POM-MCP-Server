@@ -1,13 +1,13 @@
-import { Page, expect } from '@playwright/test';
+import { expect, Page } from '@playwright/test';
 import { URLS } from '../data/urls';
+import { BasePage } from './BasePage';
 
-export class WeSendCVPage {
-  readonly page: Page;
-  readonly url = URLS.wesendcv.base;
-  readonly baseUrl = URLS.wesendcv.base;
+export class IndiaRealTimePage extends BasePage {
+  readonly url = URLS.indiaRealtime.base;
+  readonly baseUrl = URLS.indiaRealtime.base;
 
   constructor(page: Page) {
-    this.page = page;
+    super(page);
   }
 
   // Locators
@@ -30,8 +30,9 @@ export class WeSendCVPage {
   /**
    * Navigate to the homepage
    */
-  async gotoHomepage() {
-    const resp = await this.page.goto(this.url, {
+  async gotoHomepage(path = '') {
+    const target = path ? `${this.url}${path}` : this.url;
+    const resp = await this.page.goto(target, {
       waitUntil: 'domcontentloaded',
       timeout: 60000,
     });

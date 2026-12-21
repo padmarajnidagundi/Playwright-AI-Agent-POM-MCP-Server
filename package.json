@@ -3,20 +3,29 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "test": "npx playwright test",
-    "test:headed": "npx playwright test --headed",
+    "test": "playwright test",
+    "test:unit": "playwright test tests/unit-tests",
+    "test:integration": "playwright test tests/integration-tests",
+    "test:smoke": "playwright test tests/indiaRealtime.spec.ts --project=chromium",
+    "test:a11y": "playwright test tests/accessibility --project=chromium",
+    "test:security": "playwright test tests/security-tests --project=chromium",
+    "test:mobile": "playwright test tests/mobile.spec.ts",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed",
     "test:report": "npx playwright show-report",
-    "auth:generate": "node ./scripts/generate-auth.js"
+    "mcp:server": "tsx mcp-server.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write tests/ tools/ *.ts",
+    "format:check": "prettier --check tests/ tools/ *.ts"
   },
   "devDependencies": {
     "@pact-foundation/pact": "17.0.1",
-    "@playwright/test": "1.61.1",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^26.2.0",
-    "@typescript-eslint/eslint-plugin": "^8.66.0",
-    "@typescript-eslint/parser": "^8.66.0",
     "axe-playwright": "^2.2.2",
-    "eslint": "^10.8.1",
-    "playwright": "1.61.1",
-    "prettier": "^3.9.6"
+    "playwright": "^1.66.0",
+    "prettier": "^3.9.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }
